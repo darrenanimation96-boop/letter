@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love, Sophia ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #190b17, #63263f, #200b20);
+    color: white;
+    font-family: Georgia, serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.container {
+    padding: 35px 20px;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+h1 {
+    font-size: clamp(40px, 9vw, 65px);
+    color: #ffc9da;
+    font-style: italic;
+}
+
+.subtitle {
+    letter-spacing: 4px;
+    font-size: 11px;
+    color: #f5c2d2;
+}
+
+.gift {
+    margin: 65px auto 20px;
+    width: 180px;
+    height: 125px;
+    background: #b91e48;
+    position: relative;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 15px 40px #0008;
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    left: 72px;
+    width: 35px;
+    height: 100%;
+    background: #f8d88e;
+}
+
+.lid {
+    position: absolute;
+    top: -25px;
+    left: -10px;
+    width: 200px;
+    height: 30px;
+    background: #e43c69;
+    border-radius: 5px;
+    transition: 1s;
+}
+
+.lid::before {
+    content: "";
+    position: absolute;
+    left: 82px;
+    width: 35px;
+    height: 100%;
+    background: #f8d88e;
+}
+
+.gift.open .lid {
+    transform: translate(-30px, -90px) rotate(-25deg);
+}
+
+.gift:hover {
+    transform: scale(1.05);
+}
+
+.instruction {
+    color: #f7c6d5;
+    font-size: 13px;
+}
+
+.footer {
+    margin-top: 60px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #e9aabb;
+}
+
+.petal {
+    position: fixed;
+    top: -40px;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #100710dd;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    z-index: 10;
+}
+
+.overlay.show {
+    display: flex;
+}
+
+.letter {
+    background: #fff0f3;
+    color: #68243c;
+    padding: 35px 25px;
+    width: 100%;
+    max-width: 450px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 15px;
+    position: relative;
+    animation: appear .6s ease;
+    text-align: left;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.letter h2 {
+    text-align: center;
+    color: #c42c58;
+    font-size: 36px;
+    font-style: italic;
+}
+
+.letter p {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+.close {
+    position: sticky;
+    float: right;
+    top: 0;
+    border: none;
+    background: none;
+    color: #a63b5a;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.signature {
+    text-align: center;
+    font-size: 23px !important;
+    color: #c42c58;
+    font-style: italic;
+}
+
+.secret-section {
+    margin: 55px auto 0;
+    padding: 25px 15px;
+    max-width: 350px;
+}
+
+.secret-title {
+    color: #ffd6df;
+    font-size: 18px;
+    font-style: italic;
+}
+
+.secret-gift {
+    margin: 25px auto 15px;
+    width: 115px;
+    height: 85px;
+    background: #64152e;
+    border-radius: 5px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 12px 30px #0009;
+    transition: transform .3s ease;
+}
+
+.secret-gift:hover {
+    transform: scale(1.1);
+}
+
+.secret-gift::before {
+    content: "";
+    position: absolute;
+    left: 45px;
+    top: 0;
+    width: 25px;
+    height: 100%;
+    background: #d8ad55;
+}
+
+.secret-lid {
+    position: absolute;
+    width: 130px;
+    height: 22px;
+    left: -8px;
+    top: -18px;
+    background: #a32649;
+    border-radius: 5px;
+}
+
+.secret-lid::before {
+    content: "";
+    position: absolute;
+    left: 53px;
+    width: 25px;
+    height: 100%;
+    background: #d8ad55;
+}
+
+.secret-label {
+    color: #ffb8cb;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.secret-hint {
+    color: #d9a5b5;
+    font-size: 11px;
+}
+
+.video-content {
+    background: #4b1024;
+    border: 2px solid #d8ad55;
+    border-radius: 20px;
+    padding: 30px 20px 25px;
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    text-align: center;
+    position: relative;
+    animation: appear .5s ease;
+    color: white;
+}
+
+.video-content h2 {
+    color: #ffd6df;
+    font-size: 22px;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+.video-content p {
+    color: #f5c2d2;
+    font-size: 13px;
+}
+
+.video-content video {
+    width: 100%;
+    max-height: 55vh;
+    border-radius: 12px;
+    margin-top: 15px;
+    background: black;
+}
+
+.close-video {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.video-caption {
+    margin-top: 18px;
+    font-style: italic;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="subtitle">A CHRISTMAS SURPRISE FOR SOPHIA</div>
+
+    <h1>My Love, Sophia ❤️</h1>
+
+    <p class="instruction">I have something special for you, my mahall...</p>
+
+    <div class="gift" id="gift" onclick="openGift()">
+        <div class="lid"></div>
+    </div>
+
+    <p class="instruction">🎁 Tap your gift to open it 🎁</p>
+
+    <div class="secret-section">
+
+        <p class="secret-title">And there's something else</p>
+
+        <div class="secret-gift" onclick="openSecretGift()">
+            <div class="secret-lid"></div>
+        </div>
+
+        <p class="secret-label">DO NOT OPEN</p>
+        <p class="secret-hint">wag mo buksan to HAHAHAHAAHAH</p>
+
+    </div>
+
+    <div class="footer">MADE WITH LOVE, JUST FOR SOPHIA ♡</div>
+
+</div>
+
+<div class="overlay" id="overlay">
+
+    <div class="letter">
+
+        <button class="close" onclick="closeLetter()">×</button>
+
+        <h2>My Love, Sophia ❤️</h2>
+
+        <p>
+            Hiii mahall! Since it’s almost Christmas na, I just wanted to say na sobrang grateful ako sayo. I loveee you very muchhh. You’re my greatest plot twist this year, and I’m so thankful sayo.
+        </p>
+
+        <p>
+            Hindi ko talaga inexpect na may someone like you na darating sa life ko, but I’m really really glad na bumalik ka sakin. I know we still have so much to learn about each other, pero I can’t deny how happy you make me.
+        </p>
+
+        <p>
+            You’ve become someone na lagi kong hinahanap hanap and someone I always look forward to talking to. And honestlyyy, I’m super duper obsessed sayooo HAHAHA.
+        </p>
+
+        <p>
+            I love spending time with you, hearing your stories, laughing with you, and even doing absolutely nothing basta kasama kita.
+        </p>
+
+        <p>
+            I’m also excited kasi ang dami pa nating first times na pwedeng gawin together, so many places to go, things to try, and memories to make. I can’t wait to experience all those things with you.
+        </p>
+
+        <p>
+            I hope you know how much I appreciate even the smallest things you do and how happy you make me kahit sa simpleng moments lang.
+        </p>
+
+        <p>
+            I don’t know exactly what the future holds for us, but I hope I get to be part of it. I wanna keep getting to know you, make you happy, and make you feel as loved and appreciated as you make me feel.
+        </p>
+
+        <p>
+            Merry Christmas in advance, my mahall!
+        </p>
+
+        <p>
+            Thank you for being my unexpected favorite part of this year. If there’s one plot twist I’d choose over and over again, it’s definitely you. I’m really really happy na ikaw yon.
+        </p>
+
+        <p class="signature">I love you so so muchhh! 🫶❤️</p>
+
+        <p style="text-align:center; font-size:10px; letter-spacing:3px;">
+            MADE ESPECIALLY FOR SOPHIA
+        </p>
+
+    </div>
+
+</div>
+
+<div class="overlay" id="videoPopup">
+
+    <div class="video-content">
+
+        <button class="close-video" onclick="closeSecretGift()">×</button>
+
+        <h2>sabi sayoooo e</h2>
+
+        <p>HAHAHAHAHAHAHAHAHAHA</p>
+
+        <video id="secretVideo" controls playsinline preload="metadata">
+            <source src="dance.mp4" type="video/mp4">
+            Your browser does not support this video.
+        </video>
+
+        <p class="video-caption">I love you so so much, my mahall. ❤️</p>
+
+    </div>
+
+</div>
+
+<script>
+function createPetal() {
+    const flowers = ["🌹", "🌸", "🌷", "💮", "🌺", "❤️"];
+
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (15 + Math.random() * 15) + "px";
+    petal.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 12000);
+}
+
+setInterval(createPetal, 400);
+
+function openGift() {
+    document.getElementById("gift").classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("overlay").classList.add("show");
+    }, 700);
+}
+
+function closeLetter() {
+    document.getElementById("overlay").classList.remove("show");
+}
+
+function openSecretGift() {
+    const popup = document.getElementById("videoPopup");
+    const video = document.getElementById("secretVideo");
+
+    popup.classList.add("show");
+
+    video.play().catch(() => {
+        console.log("Press play to start the video.");
+    });
+}
+
+function closeSecretGift() {
+    const video = document.getElementById("secretVideo");
+
+    video.pause();
+    video.currentTime = 0;
+
+    document.getElementById("videoPopup").classList.remove("show");
+}
+
+document.getElementById("overlay").addEventListener("click", function(e) {
+    if (e.target === this) closeLetter();
+});
+
+document.getElementById("videoPopup").addEventListener("click", function(e) {
+    if (e.target === this) closeSecretGift();
+});
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        closeLetter();
+        closeSecretGift();
+    }
+});
+</script>
+
+</body>
+</html>
